@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💛</title>
+
+  <!-- Vintage font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff8dc,
+        #fff8dc 20px,
+        #fffacd 20px,
+        #fffacd 40px
+      );
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .hearts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .heart {
+      font-size: 60px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      background: linear-gradient(45deg, #ffd700, #ffec8b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .heart:hover {
+      transform: scale(1.3);
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      background: #fdf6e3;
+      border: 2px solid #e6d3a3;
+      border-radius: 10px;
+      display: none;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      background: #fffaf0;
+      padding: 20px;
+      border-radius: 10px;
+      opacity: 0;
+      transition: all 0.8s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      font-style: italic;
+    }
+
+    .open .letter {
+      top: -140px;
+      opacity: 1;
+    }
+
+    .back {
+      position: fixed; /* This keeps it in the corner regardless of the letter */
+      top: 20px;
+      left: 20px;
+      cursor: pointer;
+      color: #555;
+      font-weight: bold;
+      z-index: 9999; /* This ensures it stays on top of everything */
+      background: rgba(255, 255, 255, 0.6); /* Makes it readable against the background */
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="hearts" class="hearts">
+    <div class="heart" onclick="openLetter(0)">💛</div>
+    <div class="heart" onclick="openLetter(1)">💛</div>
+    <div class="heart" onclick="openLetter(2)">💛</div>
+    <div class="heart" onclick="openLetter(3)">💛</div>
+    <div class="heart" onclick="openLetter(4)">💛</div>
+    <div class="heart" onclick="openLetter(5)">💛</div>
+  </div>
+
+  <div id="envelope" class="envelope">
+    <div id="letterContent" class="letter"></div>
+  </div>
+
+  <div id="backBtn" class="back" onclick="goBack()" style="display:none;">
+    ← Go back
+  </div>
+
+</div>
+
+<script>
+  const letters = [
+    `Hi Love,<br><br>
+    I know that I messed up yesterday, and I should've told you that I was awake instead of hiding it.<br><br>
+    And I'm sorry that I did do that it wasn't my intention to make you feel that i was hiding from you.<br><br>
+	I know that this hurted you and I'm so sorry honey, I know this won't make up for it but i wanted to show you some of my drafts for a surprise im making for you<br><br>
+    💛`,
+
+    `Hi, Honey! At the time of me making this it is September 28! (,<br><br>
+    I hope today made you smile at least once.<br><br>
+    Because being with you made everything special, I still couldn't believe that we are locked in!!! .<br><br>
+	This is day one of me making something lil special for you and I'm waiting for your birthday to show you all of these!!! .<br><br>
+	I hope that you can be patient with this lil project of mine as I plan to make it both digital and real lyfe, yehey yehey .<br><br>
+    💛`,
+
+    `To my special babi!!!,<br><br>
+	it is now july 16 at the time of me continuing dis!<br><br>
+    I just want you to read this and give you a reminder on how special and awesome you are my babi.<br><br>
+	I love love love you lots and lots and I know things are busy time to time and that is okay! Because no matter what you have me and I have you.<br><br>
+    💛`,
+
+    `Hey BABIIII it is chrimuh season when Im makin dis!,<br><br>
+    I really love that we got to spend our first christmas together.<br><br>
+    That already makes this feel more special that we get to spend cherished time together! And I'm so so so happy that me and you are together forever!.<br><br>
+	I first fell in love with you with your smile, and afterwards slowly all at once. Your smile is so radiant and bright that it is as bright as a star. I'm so lucky to have you<br><br>
+	My dear, wherever you go I will follow you and keep your burning passion alive and well. I love you so much that I go supernova from the overflow<br><br>
+    💛`,
+
+    `My favorite person! We are so so offical now woah,<br><br>
+    This marks our super duper uper offical day!.<br><br>
+    I hoped that you enjoyed our small date together and the flowers!.<br><br>
+	I specifically hand picked those flowers as they reminded me of you and your charm! :3 I love you mwa mwa.<br><br>
+    💛`,
+
+    `Lastly (I forgor to put a date here),<br><br>
+    If you made it here… thank you for opening all of them.<br><br>
+    That means more than you think.<br><br>
+    💛`
+  ];
+
+  const popSound = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-soft-pop-click-1104.mp3");
+
+  function openLetter(index) {
+    popSound.play();
+
+    document.getElementById("hearts").style.display = "none";
+    document.getElementById("envelope").style.display = "block";
+    document.getElementById("backBtn").style.display = "block";
+
+    document.getElementById("letterContent").innerHTML = letters[index];
+
+    setTimeout(() => {
+      document.getElementById("envelope").classList.add("open");
+    }, 100);
+  }
+
+  function goBack() {
+    document.getElementById("envelope").classList.remove("open");
+
+    setTimeout(() => {
+      document.getElementById("envelope").style.display = "none";
+      document.getElementById("backBtn").style.display = "none";
+      document.getElementById("hearts").style.display = "grid";
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
